@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140c0a" />
+  <title>UNWRAP RUSH — 3D Christmas Morning Gift Frenzy</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="state-ready">
+  <div id="portrait-stage">
+    <canvas id="game-canvas" aria-label="Unwrap Rush 3D Christmas Hearth"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Compact HUD -->
+    <header id="hud-top">
+      <div id="hud-left">
+        <div class="hud-pill score-pill">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-val">0</span>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-gifts" class="hud-chip">GIFTS 0</span>
+          <span id="hud-streak" class="hud-chip streak-chip hidden">x0</span>
+        </div>
+      </div>
+
+      <div id="hud-timer" class="timer-pill">
+        <span id="timer-val">40s</span>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+      </div>
+
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Diegetic Action Cue Banner (Clears Top Bar Cleanly) -->
+    <div id="cue-banner" class="hidden" aria-live="polite">
+      <div id="cue-title">SWIPE TO PULL RIBBON</div>
+      <div id="cue-sub">Swipe left or right across the bow</div>
+      <div id="cue-progress-wrap" class="hidden">
+        <div id="cue-progress-bar"></div>
+      </div>
+      <div id="cue-pips" class="hidden">
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </div>
+    </div>
+
+    <!-- Floating Pop Feedback Toast -->
+    <div id="toast-layer" aria-hidden="true"></div>
+
+    <!-- Minimal Open-and-Play Ready Overlay (Bottom-Docked so 3D Hearth & Gift Shine!) -->
+    <section id="ready-panel">
+      <div class="ready-card">
+        <div class="ready-kicker">CHRISTMAS MORNING</div>
+        <h1 class="ready-title">UNWRAP RUSH</h1>
+        <p class="ready-sub">Swipe ribbons, crack cedar seals, wind music boxes &amp; toss Krampus coal before the snowglobe finale!</p>
+
+        <div class="mode-row" role="group" aria-label="Holiday Pace">
+          <button type="button" class="mode-btn" data-mode="cozy">COZY</button>
+          <button type="button" class="mode-btn active" data-mode="festive">FESTIVE</button>
+          <button type="button" class="mode-btn" data-mode="frenzy">FRENZY</button>
+        </div>
+
+        <button id="btn-start" type="button" class="cta-btn">UNWRAP FIRST GIFT</button>
+        <div class="ready-hint">Or swipe directly across the gift above!</div>
+      </div>
+    </section>
+
+    <!-- Ergonomic Mobile Portrait Thumb Controls -->
+    <nav id="thumb-bar" class="hidden" aria-label="Gift Controls">
+      <button id="pad-swipe" type="button" class="thumb-pad pad-gold">
+        <span class="pad-icon">⇄</span>
+        <span class="pad-lbl">PULL RIBBON</span>
+      </button>
+      <button id="pad-tap" type="button" class="thumb-pad pad-amber">
+        <span class="pad-icon" id="pad-tap-icon">●</span>
+        <span class="pad-lbl" id="pad-tap-lbl">CRACK SEAL</span>
+      </button>
+      <button id="pad-hold" type="button" class="thumb-pad pad-emerald">
+        <span class="pad-icon">◉</span>
+        <span class="pad-lbl">HOLD · WIND</span>
+      </button>
+    </nav>
+
+    <!-- Compact Bottom-Docked Ending Reveal Card (Leaves 3D Snowglobe & Toys Unobstructed!) -->
+    <section id="reveal-panel" class="hidden">
+      <div class="reveal-card">
+        <div class="reveal-header">
+          <div>
+            <div id="reveal-kicker" class="reveal-kicker">CHRISTMAS MORNING HAUL</div>
+            <h2 id="reveal-headline" class="reveal-headline">SNOWGLOBE UNVEILED!</h2>
+          </div>
+          <div id="reveal-rank" class="rank-badge">S</div>
+        </div>
+        <p id="reveal-quip" class="reveal-quip">Your hearthside table is overflowing with festive treasures!</p>
+        <div class="reveal-stats">
+          <div class="stat-box"><span class="stat-k">SCORE</span><span id="stat-score" class="stat-v">0</span></div>
+          <div class="stat-box"><span class="stat-k">TOYS</span><span id="stat-toys" class="stat-v">0</span></div>
+          <div class="stat-box"><span class="stat-k">BEST STREAK</span><span id="stat-streak" class="stat-v">0</span></div>
+          <div class="stat-box"><span class="stat-k">COAL TOSSED</span><span id="stat-coal" class="stat-v">0</span></div>
+        </div>
+        <button id="btn-replay" type="button" class="cta-btn">PLAY AGAIN</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
